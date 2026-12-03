@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Attendance Management</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+        h1 {
+            color: #2563eb;
+            text-align: center;
+        }
+        input, button {
+            padding: 12px;
+            margin: 5px 0;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+        }
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background: #2563eb;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Student Attendance System</h1>
+
+    <input type="text" id="studentName"
+    placeholder="Enter Student Name">
+
+    <button onclick="addStudent()">
+        Add Student
+    </button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Student Name</th>
+                <th>Attendance</th>
+            </tr>
+        </thead>
+        <tbody id="attendanceList"></tbody>
+    </table>
+</div>
+
+<script>
+function addStudent() {
+    let name = document.getElementById("studentName").value;
+
+    if (name.trim() === "") {
+        alert("Please enter a student name!");
+        return;
+    }
+
+    let table = document.getElementById("attendanceList");
+    let row = table.insertRow();
+
+    row.insertCell(0).innerText = name;
+    
+    let cell = row.insertCell(1);
+    let button = document.createElement("button");
+
+    button.innerText = "Present";
+    button.onclick = function() {
+        button.innerText =
+            button.innerText === "Present" ? "Absent" : "Present";
+    };
+
+    cell.appendChild(button);
+
+    document.getElementById("studentName").value = "";
+}
+</script>
+
+</body>
+</html>
